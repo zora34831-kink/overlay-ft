@@ -5,3 +5,6 @@ Android overlay editor khusus Free Fire, kanvas portrait 9:16. Tombol MASUK GAME
 Build debug APK: `gradle assembleDebug` (JDK 17).
 
 Catatan: fitur face-cam, QRIS, sponsor image assets, preset, dan editor drag/resize lanjutan masih dalam pengembangan.
+
+
+Build pipeline initialized.
