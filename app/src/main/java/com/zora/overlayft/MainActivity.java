@@ -32,7 +32,7 @@ public class MainActivity extends Activity {
     TextView h=new TextView(this);h.setText("ZORA FT CS OVERLAY");h.setTextSize(23);h.setTypeface(null,1);h.setTextColor(0xff15181d);root.addView(h);
     TextView sub=new TextView(this);sub.setText("FREE FIRE ONLY  •  BROADCAST 9:16");sub.setTextColor(0xff777e89);sub.setTextSize(11);root.addView(sub);
     root.addView(label("PREVIEW 9:16"));
-    preview=new FrameLayout(this);preview.setBackgroundColor(0xff161a20);FrameLayout.LayoutParams pp=new FrameLayout.LayoutParams(-1,dp(360));pp.gravity=Gravity.CENTER;root.addView(preview,pp);
+    preview=new FrameLayout(this);preview.setBackgroundColor(0xff161a20);FrameLayout.LayoutParams pp=new FrameLayout.LayoutParams(-1,dp(576));pp.gravity=Gravity.CENTER;root.addView(preview,pp);
     previewTitle=new TextView(this);previewTitle.setTextColor(-1);previewTitle.setTextSize(15);previewTitle.setTypeface(null,1);previewTitle.setGravity(Gravity.CENTER);previewTitle.setBackgroundColor(accent);FrameLayout.LayoutParams tp=new FrameLayout.LayoutParams(-1,dp(38),Gravity.TOP);preview.addView(previewTitle,tp);
     previewNames=new TextView(this);previewNames.setTextColor(-1);previewNames.setTextSize(12);previewNames.setGravity(Gravity.CENTER);FrameLayout.LayoutParams np=new FrameLayout.LayoutParams(-1,dp(34),Gravity.TOP);np.topMargin=dp(38);preview.addView(previewNames,np);
     root.addView(label("JUDUL OVERLAY"));title=field(titleText);root.addView(title);
@@ -53,7 +53,7 @@ public class MainActivity extends Activity {
     Button game=btn("MASUK GAME · FREE FIRE");game.setTextColor(-1);game.setBackgroundTintList(android.content.res.ColorStateList.valueOf(0xffdf2938));game.setOnClickListener(v->launchGame());root.addView(game);
     setContentView(sc);refreshPreview();
   }
-  int imageSize=dp(110);
+  int imageSize=110;
   void addPicker(String text,int code){Button b=btn(text);b.setOnClickListener(v->{Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT);i.setType("image/*");i.addCategory(Intent.CATEGORY_OPENABLE);startActivityForResult(i,code);});root.addView(b);}
   @Override protected void onActivityResult(int r,int c,Intent data){super.onActivityResult(r,c,data);if(c==RESULT_OK&&data!=null&&data.getData()!=null){Uri u=data.getData();try{getContentResolver().takePersistableUriPermission(u,Intent.FLAG_GRANT_READ_URI_PERMISSION);}catch(Exception ignored){}if(r==PICK_FACE)faceUri=u;else if(r==PICK_QR)qrUri=u;else if(r==PICK_SPONSOR)sponsorUri=u;refreshPreview();}}
   void refreshPreview(){if(previewTitle==null)return;previewTitle.setText(title==null?titleText:title.getText().toString());previewTitle.setBackgroundColor(accent);previewNames.setText((left==null?leftText:left.getText().toString())+"     VS     "+(right==null?rightText:right.getText().toString()));for(int i=preview.getChildCount()-1;i>=2;i--)preview.removeViewAt(i);addPreviewImage(faceUri,Gravity.BOTTOM|Gravity.LEFT,imageSize);addPreviewImage(qrUri,Gravity.BOTTOM|Gravity.RIGHT,Math.max(dp(52),imageSize*2/3));addPreviewImage(sponsorUri,Gravity.BOTTOM|Gravity.CENTER_HORIZONTAL,Math.max(dp(58),imageSize*3/4));}
