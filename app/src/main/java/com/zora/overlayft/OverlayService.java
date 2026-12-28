@@ -19,8 +19,8 @@ public class OverlayService extends Service {
     startForeground(41,n);
     if(panel!=null){wm.removeView(panel);panel=null;}
     panel=new FrameLayout(this);
-    GradientDrawable bg=new GradientDrawable();bg.setColor(0xe8171a20);bg.setCornerRadius(dp(10));panel.setBackground(bg);
-    LinearLayout heading=new LinearLayout(this);heading.setOrientation(LinearLayout.VERTICAL);
+    panel.setBackgroundColor(Color.TRANSPARENT);
+    LinearLayout heading=new LinearLayout(this);heading.setOrientation(LinearLayout.VERTICAL);heading.setBackgroundColor(Color.TRANSPARENT);
     TextView t=new TextView(this);t.setText(i.getStringExtra("title"));t.setTextColor(Color.WHITE);t.setTextSize(16);t.setTypeface(null,1);t.setGravity(Gravity.CENTER);t.setPadding(dp(12),dp(8),dp(12),dp(8));t.setBackgroundColor(i.getIntExtra("color",0xffe52d3b));heading.addView(t,new LinearLayout.LayoutParams(dp(340),-2));
     TextView names=new TextView(this);names.setText(i.getStringExtra("left")+"     VS     "+i.getStringExtra("right"));names.setTextColor(Color.WHITE);names.setTextSize(13);names.setGravity(Gravity.CENTER);names.setPadding(dp(8),dp(8),dp(8),dp(8));heading.addView(names);
     panel.addView(heading,new FrameLayout.LayoutParams(-2,-2,Gravity.TOP|Gravity.CENTER_HORIZONTAL));
@@ -28,7 +28,7 @@ public class OverlayService extends Service {
     addImage(panel,i.getStringExtra("qr"),Gravity.BOTTOM|Gravity.RIGHT,dp(65),dp(8),dp(8));
     addImage(panel,i.getStringExtra("sponsor"),Gravity.BOTTOM|Gravity.CENTER_HORIZONTAL,dp(75),0,dp(8));
     int type=Build.VERSION.SDK_INT>=26?WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY:WindowManager.LayoutParams.TYPE_PHONE;
-    lp=new WindowManager.LayoutParams(-2,-2,type,WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE|WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,PixelFormat.TRANSLUCENT);
+    lp=new WindowManager.LayoutParams(-1,-2,type,WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE|WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,PixelFormat.TRANSLUCENT);
     lp.gravity=Gravity.TOP|Gravity.CENTER_HORIZONTAL;lp.y=dp(70);
     panel.setOnTouchListener(new View.OnTouchListener(){int x,y;float sx,sy;public boolean onTouch(View v,MotionEvent e){if(e.getAction()==0){x=lp.x;y=lp.y;sx=e.getRawX();sy=e.getRawY();return true;}if(e.getAction()==2){lp.x=x+(int)(e.getRawX()-sx);lp.y=y+(int)(e.getRawY()-sy);wm.updateViewLayout(panel,lp);return true;}return true;}});
     wm.addView(panel,lp);return START_NOT_STICKY;
