@@ -21,9 +21,9 @@ public class OverlayService extends Service {
     panel=new FrameLayout(this);
     panel.setBackgroundColor(Color.TRANSPARENT);
     LinearLayout heading=new LinearLayout(this);heading.setOrientation(LinearLayout.VERTICAL);heading.setBackgroundColor(Color.TRANSPARENT);
-    TextView t=new TextView(this);t.setText(i.getStringExtra("title"));t.setTextColor(Color.WHITE);t.setTextSize(16);t.setTypeface(null,1);t.setGravity(Gravity.CENTER);t.setPadding(dp(12),dp(8),dp(12),dp(8));t.setBackgroundColor(i.getIntExtra("color",0xffe52d3b));heading.addView(t,new LinearLayout.LayoutParams(dp(340),-2));
-    TextView names=new TextView(this);names.setText(i.getStringExtra("left")+"     VS     "+i.getStringExtra("right"));names.setTextColor(Color.WHITE);names.setTextSize(13);names.setGravity(Gravity.CENTER);names.setPadding(dp(8),dp(8),dp(8),dp(8));heading.addView(names);
-    panel.addView(heading,new FrameLayout.LayoutParams(-2,-2,Gravity.TOP|Gravity.CENTER_HORIZONTAL));
+    TextView names=new TextView(this);names.setText(i.getStringExtra("left")+"       0          0       "+i.getStringExtra("right"));names.setTextColor(Color.WHITE);names.setTextSize(13);names.setTypeface(null,1);names.setGravity(Gravity.CENTER);names.setPadding(dp(8),dp(6),dp(8),dp(6));names.setBackgroundColor(0x99000000);heading.addView(names,new LinearLayout.LayoutParams(-1,dp(30)));
+    TextView t=new TextView(this);t.setText(i.getStringExtra("title"));t.setTextColor(Color.WHITE);t.setTextSize(19);t.setTypeface(null,1);t.setGravity(Gravity.CENTER);t.setPadding(dp(12),dp(4),dp(12),dp(4));t.setBackgroundColor(0xff1769bd);LinearLayout.LayoutParams titleLp=new LinearLayout.LayoutParams(dp(230),dp(38));titleLp.gravity=Gravity.CENTER_HORIZONTAL;heading.addView(t,titleLp);
+    panel.addView(heading,new FrameLayout.LayoutParams(-1,-2,Gravity.TOP|Gravity.CENTER_HORIZONTAL));
     addImage(panel,i.getStringExtra("face"),Gravity.BOTTOM|Gravity.LEFT,dp(90),dp(8),dp(8));
     addImage(panel,i.getStringExtra("qr"),Gravity.BOTTOM|Gravity.RIGHT,dp(65),dp(8),dp(8));
     addImage(panel,i.getStringExtra("sponsor"),Gravity.BOTTOM|Gravity.CENTER_HORIZONTAL,dp(75),0,dp(8));
